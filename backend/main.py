@@ -1,8 +1,19 @@
+import os
 import re
+from pathlib import Path
 
-from fastapi import FastAPI
+import httpx
+from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+
+load_dotenv(Path(__file__).with_name(".env"))
+
+SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
+SUPABASE_API_KEY = os.getenv("SUPABASE_PUBLISHABLE_KEY") or os.getenv(
+    "SUPABASE_ANON_KEY", ""
+)
 
 # FastAPI 실행
 app = FastAPI()
@@ -65,6 +76,95 @@ PLANET_QUESTION = re.compile(
 # 5. 질문 데이터 모델
 class Question(BaseModel):
     question: str
+
+
+class LoginCredentials(BaseModel):
+    email: str
+    password: str
+
+
+# Supabase 이메일/비밀번호 로그인
+@app.post("/auth/login")
+async def login(credentials: LoginCredentials):
+    if not SUPABASE_URL or not SUPABASE_API_KEY:
+        raise HTTPException(
+            status_code=503,
+            detail="서버에 Supabase URL과 publishable/anon key를 설정해 주세요.",
+        )
+
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            response = await client.post(
+                f"{SUPABASE_URL}/auth/v1/token",
+                params={"grant_type": "password"},
+                headers={"apikey": SUPABASE_API_KEY},
+                json={
+                    "email": credentials.email,
+                    "password": credentials.password,
+                },
+            )
+    except httpx.TimeoutException as error:
+        raise HTTPException(
+            status_code=504,
+            detail="Supabase 인증 요청 시간이 초과되었습니다.",
+        ) from error
+    except httpx.RequestError as error:
+        raise HTTPException(
+            status_code=502,
+            detail="Supabase 인증 서버에 연결할 수 없습니다.",
+        ) from error
+
+    try:
+        response_body = response.json()
+    except ValueError:
+        response_body = {}
+
+    if response.is_success:
+        if not isinstance(response_body, dict) or not response_body.get(
+            "access_token"
+        ):
+            raise HTTPException(
+                status_code=502,
+                detail="Supabase 인증 서버에서 올바르지 않은 응답을 받았습니다.",
+            )
+        return {"authenticated": True}
+
+    error_code = (
+        response_body.get("code", "")
+        if isinstance(response_body, dict)
+        else ""
+    )
+    error_message = (
+        response_body.get("message", "")
+        if isinstance(response_body, dict)
+        else ""
+    )
+
+    if error_code == "invalid_credentials" or (
+        isinstance(error_message, str)
+        and error_message.lower() == "invalid login credentials"
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="이메일 또는 비밀번호가 올바르지 않습니다.",
+        )
+
+    if error_code == "email_not_confirmed":
+        raise HTTPException(
+            status_code=403,
+            detail="이메일 인증을 완료한 뒤 로그인해 주세요.",
+        )
+
+    if response.status_code == 429:
+        raise HTTPException(
+            status_code=429,
+            detail="로그인 시도가 많습니다. 잠시 후 다시 시도해 주세요.",
+        )
+
+    raise HTTPException(
+        status_code=502,
+        detail=f"Supabase 인증 요청이 실패했습니다. (HTTP {response.status_code})",
+    )
 
 
 # 6. 질문 처리 API

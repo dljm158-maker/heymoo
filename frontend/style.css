@@ -72,6 +72,17 @@
   gap: 18px;
 }
 
+.login-error {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border: 1px solid #f1b6b6;
+  border-radius: 7px;
+  background: #fff3f3;
+  color: #a12626;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .login-field {
   display: grid;
   gap: 8px;
@@ -146,6 +157,11 @@
 
 .login-submit:hover {
   background: #333;
+}
+
+.login-submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .login-divider {

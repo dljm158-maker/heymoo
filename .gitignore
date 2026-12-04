@@ -1,2 +1,49 @@
-node_modules/
+
+# 환경변수 및 보안 파일
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+secrets.json
+
+# Node.js 라이브러리
+node_modules/
+
+# 빌드 결과물
+dist/
+build/
+.next/
+out/
+.vercel/
+coverage/
+
+# Python 가상환경 및 캐시
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# 로그 및 임시 파일
+*.log
+*.tmp
+.cache/
+npm-debug.log*
+
+# 운영체제 관련 파일
+.DS_Store
+Thumbs.db
+
+# 개인 IDE 설정
+.vscode/
+.idea/
+
+# Supabase 임시 파일
+supabase/.temp/
+supabase/.branches/
