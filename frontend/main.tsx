@@ -52,6 +52,20 @@ function HomePage({ onLogin }: { onLogin: () => void }) {
 
         <div className="home-feature" aria-label="주요 콘텐츠 영역" />
 
+        <h4>Quiz 01: 타이타닉에 승객은 총 몇명인가 ?</h4>
+        <button
+          type="button"
+          onClick={() => alert("정답은 891명입니다.")}
+          style={{
+            background: "transparent",
+            border: "1px solid currentColor",
+            color: "inherit",
+            padding: "4px 8px",
+          }}
+        >
+          정답 확인
+        </button>
+
         <div className="home-groups">
           <fieldset className="home-group home-group-small">
             <legend>Group Name</legend>
