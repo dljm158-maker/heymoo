@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
-import Chat from "./Chat";
+import AdminDashboard from "./AdminDashboard";
 import Login01 from "./Login01";
 
-type Page = "home" | "login" | "chat";
+type Page = "home" | "login" | "admin";
 
 const HOME_TABS = ["One", "Two", "Three", "Four"];
 
@@ -74,12 +74,12 @@ function App() {
     return (
       <Login01
         onBack={() => setPage("home")}
-        onLoginSuccess={() => setPage("chat")}
+        onLoginSuccess={() => setPage("admin")}
       />
     );
   }
-  if (page === "chat") {
-    return <Chat onLogout={() => setPage("home")} />;
+  if (page === "admin") {
+    return <AdminDashboard onLogout={() => setPage("home")} />;
   }
   return <HomePage onLogin={() => setPage("login")} />;
 }
