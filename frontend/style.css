@@ -16,6 +16,28 @@
   margin: auto;
 }
 
+.login-back {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid #dedede;
+  border-radius: 7px;
+  background: #fff;
+  color: #171717;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+}
+
+.login-back:hover {
+  background: #f7f7f7;
+}
+
 .login-brand {
   display: flex;
   width: fit-content;
@@ -210,12 +232,242 @@
   text-align: center;
 }
 
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-header h1 {
+  font-size: 1.5rem;
+}
+
+.chat-logout {
+  padding: 8px 12px;
+  border: 1px solid #dedede;
+  border-radius: 7px;
+  background: #fff;
+  color: #171717;
+  cursor: pointer;
+  font: inherit;
+}
+
+.chat-logout:hover {
+  background: #f7f7f7;
+}
+
+.home-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 20px max(24px, calc((100vw - 1480px) / 2));
+  color: #242424;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.home-header {
+  display: grid;
+  min-height: 108px;
+  grid-template-columns: minmax(120px, 1fr) minmax(260px, 1.6fr) minmax(180px, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.home-link {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.home-link svg {
+  width: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.home-search input {
+  width: 100%;
+  height: 56px;
+  padding: 0 14px;
+  border: 1px solid #333;
+  border-radius: 2px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+
+.home-account {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+}
+
+.home-account svg {
+  width: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.home-login {
+  min-width: 130px;
+  height: 54px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.home-login:hover {
+  background: #333;
+}
+
+.home-content {
+  width: 100%;
+  max-width: 1480px;
+  flex: 1;
+  align-self: center;
+}
+
+.home-tabs {
+  display: flex;
+  padding-left: 26px;
+}
+
+.home-tab {
+  min-width: 64px;
+  padding: 7px 10px;
+  border: 1px solid #555;
+  background: #dedede;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+}
+
+.home-tab + .home-tab {
+  border-left: 0;
+}
+
+.home-tab.active {
+  background: #c8c8c8;
+}
+
+.home-feature {
+  min-height: 110px;
+  border: 1px solid #333;
+}
+
+.home-groups {
+  display: grid;
+  grid-template-columns: minmax(220px, 26%) minmax(320px, 40%);
+  gap: 44px;
+  margin-top: 40px;
+}
+
+.home-group {
+  min-width: 0;
+  min-height: 560px;
+  margin: 0;
+  border: 1px solid #555;
+}
+
+.home-group legend {
+  padding: 0 8px;
+  font-size: 16px;
+}
+
+.home-footer {
+  width: 100%;
+  max-width: 1480px;
+  min-height: 48px;
+  align-self: center;
+  margin-top: 28px;
+  border: 1px solid #555;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 @media (max-width: 480px) {
   .login-page {
     padding: 24px 16px;
   }
 
+  .login-back {
+    top: 12px;
+    left: 12px;
+  }
+
   .login-card {
     padding: 24px 20px;
+  }
+
+  .home-page {
+    padding: 12px 16px;
+  }
+
+  .home-header {
+    min-height: 100px;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .home-search input {
+    height: 44px;
+  }
+
+  .home-account {
+    grid-column: 2;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .home-login {
+    min-width: 100px;
+    height: 42px;
+  }
+
+  .home-tabs {
+    padding-left: 12px;
+  }
+
+  .home-tab {
+    min-width: 0;
+    flex: 1;
+    padding-inline: 5px;
+  }
+
+  .home-groups {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 28px;
+  }
+
+  .home-group {
+    min-height: 280px;
   }
 }

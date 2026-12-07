@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 
 type Login01Props = {
+  onBack: () => void;
   onLoginSuccess: () => void;
 };
 
@@ -23,7 +24,7 @@ function isSuccessfulLogin(value: unknown): value is { authenticated: true } {
   );
 }
 
-export default function Login01({ onLoginSuccess }: Login01Props) {
+export default function Login01({ onBack, onLoginSuccess }: Login01Props) {
   const [errorMessage, setErrorMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -84,18 +85,22 @@ export default function Login01({ onLoginSuccess }: Login01Props) {
 
   return (
     <main className="login-page">
+      <button className="login-back" onClick={onBack} type="button">
+        <span aria-hidden="true">←</span>
+        메인으로
+      </button>
       <section className="login-panel" aria-labelledby="login-title">
-        <a className="login-brand" href="/" aria-label="내비서 홈">
+        <a className="login-brand" href="/" aria-label="meetmooai 홈">
           <span className="login-brand-mark" aria-hidden="true">
-            N
+            M
           </span>
-          <span>내비서</span>
+          <span>meetmooai</span>
         </a>
 
         <div className="login-card">
           <header className="login-header">
             <h1 id="login-title">다시 오신 것을 환영합니다</h1>
-            <p>계정에 로그인해 내비서를 계속 이용하세요.</p>
+            <p>계정에 로그인해 meetmooai를 계속 이용하세요.</p>
           </header>
 
           {errorMessage && (
