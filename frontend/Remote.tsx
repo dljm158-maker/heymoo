@@ -6,7 +6,7 @@ type RemoteItem = { label: string; icon: ReactNode; href?: string };
 
 const MENU_ITEMS: RemoteItem[] = [
   {
-    label: "학습",
+    label: "강의",
     icon: (
       <>
         <path d="M22 10 12 5 2 10l10 5z" />
@@ -27,7 +27,10 @@ const AI_ITEM: RemoteItem = {
   ),
 };
 
-const AI_TOOLS = [
+type MenuKey = "ai" | "dev" | "learn";
+type MenuLink = { name: string; href: string; icon: string };
+
+const AI_TOOLS: MenuLink[] = [
   { name: "ChatGPT", href: "https://chatgpt.com/", icon: "/ai/chatgpt.png" },
   { name: "Claude", href: "https://claude.ai/", icon: "/ai/claude.svg" },
   { name: "Gemini", href: "https://gemini.google.com/", icon: "/ai/gemini.png" },
@@ -44,23 +47,64 @@ const AI_TOOLS = [
   },
   { name: "Ollama", href: "https://ollama.com/", icon: "/ai/ollama.png" },
 ];
-const AI_MENU_HEIGHT = 380;
+const DEV_ITEM: RemoteItem = {
+  label: "개발 도구",
+  icon: <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
+};
 
-const TOOL_ITEMS: RemoteItem[] = [
+const DEV_TOOLS: MenuLink[] = [
+  { name: "GitHub", href: "https://github.com/", icon: "/dev/github.svg" },
   {
-    label: "코드",
-    icon: <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
+    name: "Cloudflare",
+    href: "https://www.cloudflare.com/",
+    icon: "/dev/cloudflare.svg",
+  },
+  { name: "Vercel", href: "https://vercel.com/", icon: "/dev/vercel.svg" },
+  { name: "Neon", href: "https://neon.com/", icon: "/dev/neon.png" },
+  { name: "Docker", href: "https://www.docker.com/", icon: "/dev/docker.svg" },
+  {
+    name: "Kubernetes",
+    href: "https://kubernetes.io/",
+    icon: "/dev/kubernetes.svg",
+  },
+  { name: "AWS", href: "https://aws.amazon.com/", icon: "/dev/aws.png" },
+];
+
+const LEARN_TOOLS: MenuLink[] = [
+  {
+    name: "VS Code",
+    href: "https://code.visualstudio.com/",
+    icon: "/learn/vscode.png",
   },
   {
-    label: "문서",
-    icon: (
-      <>
-        <path d="M12 7v14" />
-        <path d="M3 18V5h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v13h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
-      </>
-    ),
+    name: "Evernote",
+    href: "https://evernote.com/",
+    icon: "/learn/evernote.svg",
+  },
+  { name: "Notion", href: "https://www.notion.com/", icon: "/learn/notion.svg" },
+  {
+    name: "CLASS101",
+    href: "https://class101.net/",
+    icon: "/learn/class101.png",
   },
 ];
+
+const MENUS: Record<MenuKey, { title: string; links: MenuLink[] }> = {
+  ai: { title: "AI 도구", links: AI_TOOLS },
+  dev: { title: "개발 도구", links: DEV_TOOLS },
+  learn: { title: "학습", links: LEARN_TOOLS },
+};
+const MENU_HEIGHT = 380;
+
+const LEARN_ITEM: RemoteItem = {
+  label: "학습",
+  icon: (
+    <>
+      <path d="M12 7v14" />
+      <path d="M3 18V5h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v13h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+    </>
+  ),
+};
 
 const SOCIAL_ITEMS: RemoteItem[] = [
   {
@@ -175,24 +219,26 @@ export default function Remote({
   onHome: () => void;
 }) {
   const [contactOpen, setContactOpen] = useState(false);
-  const [aiMenuTop, setAiMenuTop] = useState<number | null>(null);
-  const aiMenuOpen = aiMenuTop !== null;
+  const [menu, setMenu] = useState<{ key: MenuKey; top: number } | null>(
+    null,
+  );
+  const menuOpen = menu !== null;
 
   useEffect(() => {
-    if (!aiMenuOpen) return;
+    if (!menuOpen) return;
 
     function closeOnOutsidePress(event: PointerEvent) {
       const target = event.target;
       if (
         target instanceof Element &&
-        target.closest(".remote-ai-menu, [aria-haspopup]")
+        target.closest(".remote-menu, [aria-haspopup]")
       ) {
         return;
       }
-      setAiMenuTop(null);
+      setMenu(null);
     }
     function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") setAiMenuTop(null);
+      if (event.key === "Escape") setMenu(null);
     }
     document.addEventListener("pointerdown", closeOnOutsidePress);
     window.addEventListener("keydown", closeOnEscape);
@@ -202,21 +248,22 @@ export default function Remote({
       window.removeEventListener("keydown", closeOnEscape);
       window.removeEventListener("resize", closeMenu);
     };
-  }, [aiMenuOpen]);
+  }, [menuOpen]);
 
   function closeMenu() {
-    setAiMenuTop(null);
+    setMenu(null);
   }
 
-  function toggleAiMenu(event: MouseEvent<HTMLButtonElement>) {
-    if (aiMenuOpen) {
-      setAiMenuTop(null);
+  function toggleMenu(key: MenuKey, event: MouseEvent<HTMLButtonElement>) {
+    if (menu?.key === key) {
+      setMenu(null);
       return;
     }
     const top = event.currentTarget.getBoundingClientRect().top;
-    setAiMenuTop(
-      Math.max(8, Math.min(top, window.innerHeight - AI_MENU_HEIGHT - 8)),
-    );
+    setMenu({
+      key,
+      top: Math.max(8, Math.min(top, window.innerHeight - MENU_HEIGHT - 8)),
+    });
   }
 
   return (
@@ -228,28 +275,35 @@ export default function Remote({
       ))}
       <hr className="remote-divider" />
       <RemoteButton
-        expanded={aiMenuOpen}
+        expanded={menu?.key === "ai"}
         item={AI_ITEM}
-        onClick={toggleAiMenu}
+        onClick={(event) => toggleMenu("ai", event)}
       />
-      {TOOL_ITEMS.map((item) => (
-        <RemoteButton item={item} key={item.label} />
-      ))}
+      <RemoteButton
+        expanded={menu?.key === "dev"}
+        item={DEV_ITEM}
+        onClick={(event) => toggleMenu("dev", event)}
+      />
+      <RemoteButton
+        expanded={menu?.key === "learn"}
+        item={LEARN_ITEM}
+        onClick={(event) => toggleMenu("learn", event)}
+      />
       <div className="remote-spacer" />
       {SOCIAL_ITEMS.map((item) => (
         <RemoteButton item={item} key={item.label} />
       ))}
       <RemoteButton item={MAIL_ITEM} onClick={() => setContactOpen(true)} />
     </nav>
-    {aiMenuOpen && (
+    {menu && (
       <div
-        aria-label="AI 도구"
-        className="remote-ai-menu"
+        aria-label={MENUS[menu.key].title}
+        className="remote-menu"
         role="menu"
-        style={{ top: aiMenuTop }}
+        style={{ top: menu.top }}
       >
-        <p>AI 도구</p>
-        {AI_TOOLS.map((tool) => (
+        <p>{MENUS[menu.key].title}</p>
+        {MENUS[menu.key].links.map((tool) => (
           <a
             href={tool.href}
             key={tool.name}
