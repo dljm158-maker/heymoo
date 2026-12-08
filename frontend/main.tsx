@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import AdminDashboard from "./AdminDashboard";
 import Login01 from "./Login01";
@@ -65,8 +65,29 @@ function HomePage() {
   );
 }
 
+const THEME_KEY = "meetmooai-theme";
+
+function readStoredDarkMode() {
+  try {
+    return localStorage.getItem(THEME_KEY) === "dark";
+  } catch {
+    return false;
+  }
+}
+
 function App() {
   const [page, setPage] = useState<Page>("home");
+  const [darkMode, setDarkMode] = useState(readStoredDarkMode);
+
+  useEffect(() => {
+    const theme = darkMode ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // 저장소를 쓸 수 없으면 선택이 새로고침 후 유지되지 않을 뿐, 화면 전환은 동작한다.
+    }
+  }, [darkMode]);
 
   if (page === "login") {
     return (
@@ -80,7 +101,9 @@ function App() {
     <div className="with-remote">
       <Remote homeActive={page === "home"} onHome={() => setPage("home")} />
       <Navigation
+        darkMode={darkMode}
         loggedIn={page === "admin"}
+        onToggleDarkMode={() => setDarkMode((current) => !current)}
         titanicActive={page === "titanic"}
         onTitanic={() => setPage("titanic")}
         onLogin={() => setPage("login")}
