@@ -1,49 +1,141 @@
 
-# 환경변수 및 보안 파일
+# ==========================================
+# MeetMooAI - Git Ignore
+# ==========================================
+
+# 01. 환경변수 및 보안 파일
 .env
 .env.*
 !.env.example
+!.env.*.example
 *.pem
 *.key
 *.p12
 *.pfx
+*.secret
+*.secrets
 credentials.json
 service-account*.json
+service_account*.json
 secrets.json
+secrets/
+private_keys/
+.ssh/
+.netrc
+.pypirc
+client_secret*.json
+client_secrets*.json
+token.json
+tokens.json
+firebase-adminsdk*.json
 
-# Node.js 라이브러리
+# 02. Node.js 라이브러리
 node_modules/
+.npm/
+.pnpm-store/
 
-# 빌드 결과물
+# 03. 빌드 결과물 및 프론트엔드 캐시
 dist/
 build/
 .next/
 out/
 .vercel/
 coverage/
+.vite/
+.turbo/
+.parcel-cache/
+.eslintcache
+*.tsbuildinfo
 
-# Python 가상환경 및 캐시
+# 04. Python 및 Anaconda 가상환경
 venv/
 .venv/
+env/
+ENV/
+.conda/
+
+# 05. Python 캐시 및 패키징
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+*.egg-info/
 .ipynb_checkpoints/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
 
-# 로그 및 임시 파일
+# 06. 로그 및 임시 파일
 *.log
 *.tmp
+*.temp
+*.bak
+*.swp
 .cache/
+tmp/
+temp/
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# 운영체제 관련 파일
+# 07. 운영체제 관련 파일
 .DS_Store
 Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
 
-# 개인 IDE 설정
+# 08. 개인 IDE 설정
 .vscode/
 .idea/
+.history/
+*.code-workspace
 
-# Supabase 임시 파일
+# 09. Supabase 임시 파일
 supabase/.temp/
 supabase/.branches/
+
+# 10. Cloudflare 로컬 개발환경
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# 11. Claude 개인 설정
+.claude/settings.local.json
+CLAUDE.local.md
+
+# 12. Gemini 및 AI 개발 도구 개인 설정
+.gemini/settings.local.json
+.gemini/oauth_creds.json
+
+# 13. 로컬 데이터베이스
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# 14. 브라우저 자동화 및 인증 세션
+playwright/.auth/
+playwright-report/
+test-results/
+blob-report/
+storage_state.json
+auth_state.json
+cookies.json
+session.json
+browser-data/
+browser-profile/
+user-data-dir/
+
+# 15. 개인 인증 및 로컬 데이터
+# 실제 프로젝트에서 사용하는 경로 확인 후 추가

@@ -1,12 +1,16 @@
+import base64
+import binascii
 import os
 import re
+import smtplib
+from email.message import EmailMessage
 from pathlib import Path
 
 import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 load_dotenv(Path(__file__).with_name(".env"))
 
@@ -14,6 +18,32 @@ SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
 SUPABASE_API_KEY = os.getenv("SUPABASE_PUBLISHABLE_KEY") or os.getenv(
     "SUPABASE_ANON_KEY", ""
 )
+
+# 문의 메일 발송 설정 (backend/.env)
+CONTACT_RECIPIENT = os.getenv("CONTACT_RECIPIENT", "dljm158@gmail.com")
+SMTP_HOST = os.getenv("SMTP_HOST", "")
+SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+SMTP_USER = os.getenv("SMTP_USER", "")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+
+EMAIL_PATTERN = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
+CONTACT_MAX_ATTACHMENTS = 3
+CONTACT_MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024
+CONTACT_ATTACHMENT_TYPES = {
+    ".png": ("image", "png"),
+    ".jpg": ("image", "jpeg"),
+    ".jpeg": ("image", "jpeg"),
+    ".gif": ("image", "gif"),
+    ".webp": ("image", "webp"),
+    ".pdf": ("application", "pdf"),
+    ".txt": ("text", "plain"),
+    ".doc": ("application", "msword"),
+    ".docx": (
+        "application",
+        "vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ),
+    ".hwp": ("application", "x-hwp"),
+}
 
 # FastAPI 실행
 app = FastAPI()
@@ -81,6 +111,101 @@ class Question(BaseModel):
 class LoginCredentials(BaseModel):
     email: str
     password: str
+
+
+class ContactAttachment(BaseModel):
+    filename: str = Field(min_length=1, max_length=200)
+    content_base64: str
+
+
+class ContactMessage(BaseModel):
+    reply_to: str = Field(max_length=254)
+    message: str = Field(max_length=5000)
+    attachments: list[ContactAttachment] = Field(
+        default_factory=list, max_length=CONTACT_MAX_ATTACHMENTS
+    )
+
+
+# 문의 메일 발송
+@app.post("/contact")
+def send_contact_mail(contact: ContactMessage):
+    reply_to = contact.reply_to.strip()
+    message = contact.message.strip()
+
+    if not EMAIL_PATTERN.fullmatch(reply_to):
+        raise HTTPException(
+            status_code=422, detail="회신받을 이메일 주소를 올바르게 입력해 주세요."
+        )
+    if not message:
+        raise HTTPException(status_code=422, detail="내용을 입력해 주세요.")
+
+    mail = EmailMessage()
+    mail["Subject"] = "[MeetMooai] 홈페이지 문의"
+    mail["To"] = CONTACT_RECIPIENT
+    mail["Reply-To"] = reply_to
+    mail.set_content(f"회신 이메일: {reply_to}\n\n{message}")
+
+    for attachment in contact.attachments:
+        filename = Path(attachment.filename.replace("\\", "/")).name
+        content_type = CONTACT_ATTACHMENT_TYPES.get(Path(filename).suffix.lower())
+        if not filename or content_type is None:
+            raise HTTPException(
+                status_code=422,
+                detail="이미지 또는 PDF/TXT/DOC/HWP 파일만 첨부할 수 있습니다.",
+            )
+        try:
+            content = base64.b64decode(attachment.content_base64, validate=True)
+        except (binascii.Error, ValueError) as error:
+            raise HTTPException(
+                status_code=422, detail="첨부파일을 읽을 수 없습니다."
+            ) from error
+        if not content or len(content) > CONTACT_MAX_ATTACHMENT_BYTES:
+            raise HTTPException(
+                status_code=422,
+                detail="첨부파일은 비어 있지 않아야 하며 파일당 5MB 이하여야 합니다.",
+            )
+        mail.add_attachment(
+            content,
+            maintype=content_type[0],
+            subtype=content_type[1],
+            filename=filename,
+        )
+
+    if not SMTP_HOST or not SMTP_USER or not SMTP_PASSWORD:
+        raise HTTPException(
+            status_code=503,
+            detail="서버에 메일 발송 설정(SMTP)이 되어 있지 않습니다.",
+        )
+    mail["From"] = SMTP_USER
+
+    try:
+        if SMTP_PORT == 465:
+            server = smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=15)
+        else:
+            server = smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15)
+        with server:
+            if SMTP_PORT != 465:
+                server.starttls()
+            server.login(SMTP_USER, SMTP_PASSWORD)
+            refused = server.send_message(mail)
+    except smtplib.SMTPAuthenticationError as error:
+        raise HTTPException(
+            status_code=502, detail="메일 서버 인증에 실패했습니다."
+        ) from error
+    except TimeoutError as error:
+        raise HTTPException(
+            status_code=504, detail="메일 서버 요청 시간이 초과되었습니다."
+        ) from error
+    except (smtplib.SMTPException, OSError) as error:
+        raise HTTPException(
+            status_code=502, detail="메일을 발송하지 못했습니다."
+        ) from error
+
+    if refused:
+        raise HTTPException(
+            status_code=502, detail="메일 서버가 수신 주소를 거부했습니다."
+        )
+    return {"sent": True}
 
 
 # Supabase 이메일/비밀번호 로그인
