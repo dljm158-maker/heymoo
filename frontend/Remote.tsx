@@ -130,6 +130,7 @@ const SOCIAL_ITEMS: RemoteItem[] = [
   },
   {
     label: "Threads",
+    href: "https://www.threads.com/@meetmooai",
     icon: (
       <>
         <circle cx="12" cy="12" r="4" />
