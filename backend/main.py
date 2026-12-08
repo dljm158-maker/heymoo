@@ -12,6 +12,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from titanic.controller.titanic_controller import router as titanic_router
+
 load_dotenv(Path(__file__).with_name(".env"))
 
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
@@ -58,6 +60,9 @@ app.add_middleware(
     allow_methods=["POST"],
     allow_headers=["Content-Type"],
 )
+
+# 타이타닉 API (backend/titanic/controller)
+app.include_router(titanic_router)
 
 # 1. 국가별 수도 데이터
 CAPITALS = {

@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 
-// ── 화면에 표시하는 숫자·막대 데이터 (추후 API 값으로 교체) ──
+// ── 백엔드 POST로 전송하는 단계별 통계 ──
 const STEP_STATS = [
   { step: "1. 데이터 탐색", label: "학습 데이터", value: "891명" },
   { step: "2. 전처리", label: "테스트 데이터", value: "418명" },
@@ -31,9 +31,27 @@ type Sex = (typeof SEX_OPTIONS)[number]["value"];
 type Pclass = (typeof PCLASS_OPTIONS)[number]["value"];
 type Passenger = { sex: Sex; age: number; pclass: Pclass };
 type Prediction = "생존" | "사망";
+// GET /titanic 응답 항목 — STEP_STATS의 4개 칸과 같은 순서
+const SUMMARY_KEYS = [
+  "training_count",
+  "test_count",
+  "survivor_count",
+  "survival_rate",
+] as const;
+type TitanicSummary = Record<(typeof SUMMARY_KEYS)[number], number>;
+
+const TITANIC_API_URL = "http://127.0.0.1:8080/titanic";
 
 const DEFAULT_PASSENGER: Passenger = { sex: "female", age: 25, pclass: 1 };
 const MAX_AGE = 120;
+
+function isTitanicSummary(body: unknown): body is TitanicSummary {
+  if (typeof body !== "object" || body === null) return false;
+  const record = body as Record<string, unknown>;
+  return SUMMARY_KEYS.every(
+    (key) => typeof record[key] === "number" && Number.isFinite(record[key]),
+  );
+}
 
 // TODO: 백엔드 API로 교체 — 지금은 백엔드 연결 전 임시 규칙이다.
 function predictSurvival({ sex, age, pclass }: Passenger): Prediction {
@@ -49,7 +67,56 @@ export default function Titanic() {
   const [prediction, setPrediction] = useState<Prediction>(() =>
     predictSurvival(DEFAULT_PASSENGER),
   );
+  const [stepValues, setStepValues] = useState<number[] | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [loadError, setLoadError] = useState("");
+  const [sendError, setSendError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(TITANIC_API_URL, { method: "GET", signal: controller.signal })
+      .then(async (response) => {
+        const body: unknown = await response.json().catch(() => null);
+        if (!response.ok || !isTitanicSummary(body)) {
+          setLoadError(
+            `단계별 통계를 백엔드에서 불러오지 못했습니다. (HTTP ${response.status})`,
+          );
+          return;
+        }
+        setStepValues(SUMMARY_KEYS.map((key) => body[key]));
+        setLoadError("");
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setLoadError("백엔드에 연결할 수 없어 단계별 통계를 불러오지 못했습니다.");
+      });
+
+    fetch(TITANIC_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ step_stats: STEP_STATS }),
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        const body: unknown = await response.json().catch(() => null);
+        const received =
+          typeof body === "object" && body !== null && "received" in body
+            ? body.received
+            : undefined;
+        if (!response.ok || received !== STEP_STATS.length) {
+          setSendError(
+            `단계별 통계를 백엔드에 전달하지 못했습니다. (HTTP ${response.status})`,
+          );
+          return;
+        }
+        setSendError("");
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setSendError("백엔드에 연결할 수 없어 단계별 통계를 전달하지 못했습니다.");
+      });
+    return () => controller.abort();
+  }, []);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -84,16 +151,28 @@ export default function Titanic() {
         </header>
 
         <div className="titanic-steps">
-          {STEP_STATS.map((stat) => (
+          {STEP_STATS.map((stat, index) => (
             <section className="titanic-step" key={stat.step}>
               <h2>{stat.step}</h2>
               <div className="titanic-box">
                 <p className="titanic-muted">{stat.label}</p>
-                <p className="titanic-step-value">{stat.value}</p>
+                <p className="titanic-step-value">
+                  {stepValues ? stepValues[index] : "불러오는 중..."}
+                </p>
               </div>
             </section>
           ))}
         </div>
+        {sendError && (
+          <p className="titanic-form-error" role="alert">
+            {sendError}
+          </p>
+        )}
+        {loadError && (
+          <p className="titanic-form-error" role="alert">
+            {loadError}
+          </p>
+        )}
 
         <div className="titanic-panels">
           <section className="titanic-box" aria-labelledby="titanic-models">
