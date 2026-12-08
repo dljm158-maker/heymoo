@@ -3,6 +3,7 @@ type NavigationProps = {
   loggedIn: boolean;
   onToggleDarkMode: () => void;
   titanicActive: boolean;
+  onHome: () => void;
   onTitanic: () => void;
   onLogin: () => void;
   onLogout: () => void;
@@ -13,6 +14,7 @@ export default function Navigation({
   loggedIn,
   onToggleDarkMode,
   titanicActive,
+  onHome,
   onTitanic,
   onLogin,
   onLogout,
@@ -20,10 +22,18 @@ export default function Navigation({
   return (
     <header className="home-header">
       <div className="home-brand">
-        <img className="home-logo" src="/logo.png" alt="" />
-        <a className="home-link" href="/">
-          MeetMooai
-        </a>
+        <div className="home-identity">
+          <button
+            aria-label="메인 페이지로 이동"
+            className="home-logo-button"
+            onClick={onHome}
+            title="홈"
+            type="button"
+          >
+            <img className="home-logo" src="/logo.png" alt="" />
+          </button>
+          <span className="home-name">MeetMooai</span>
+        </div>
         <button
           aria-current={titanicActive ? "page" : undefined}
           className="home-titanic"

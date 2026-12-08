@@ -105,6 +105,7 @@ function App() {
         loggedIn={page === "admin"}
         onToggleDarkMode={() => setDarkMode((current) => !current)}
         titanicActive={page === "titanic"}
+        onHome={() => setPage("home")}
         onTitanic={() => setPage("titanic")}
         onLogin={() => setPage("login")}
         onLogout={() => setPage("home")}
