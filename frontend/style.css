@@ -313,6 +313,55 @@
   stroke-width: 2;
 }
 
+.remote-ai-menu {
+  position: fixed;
+  left: 80px;
+  z-index: 10;
+  display: flex;
+  width: 210px;
+  max-height: calc(100vh - 16px);
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 10px;
+  overflow-y: auto;
+  border: 1px solid #e3e8e6;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+  color: #1f2a27;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.remote-ai-menu p {
+  margin: 6px 10px 8px;
+  color: #5b6763;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.remote-ai-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.remote-ai-menu a:hover {
+  background: #f1f4f3;
+}
+
+.remote-ai-menu img {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 5px;
+  object-fit: contain;
+}
+
 .remote-divider {
   width: 28px;
   flex: none;
