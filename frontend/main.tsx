@@ -4,6 +4,7 @@ import AdminDashboard from "./AdminDashboard";
 import Login01 from "./Login01";
 import Navigation from "./Navigation";
 import Remote from "./Remote";
+import Titanic from "./Titanic";
 
 type Page = "home" | "titanic" | "login" | "admin";
 
@@ -64,14 +65,6 @@ function HomePage() {
   );
 }
 
-function TitanicPage() {
-  return (
-    <main className="home-page">
-      <h1 className="titanic-title">Titanic</h1>
-    </main>
-  );
-}
-
 function App() {
   const [page, setPage] = useState<Page>("home");
 
@@ -96,7 +89,7 @@ function App() {
       {page === "admin" ? (
         <AdminDashboard onLogout={() => setPage("home")} />
       ) : page === "titanic" ? (
-        <TitanicPage />
+        <Titanic />
       ) : (
         <HomePage />
       )}

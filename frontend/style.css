@@ -761,9 +761,105 @@
   align-self: center;
 }
 
-.titanic-title {
-  margin: 24px 0;
+.titanic-page {
+  gap: 24px;
+}
+
+.titanic-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0b1020;
+}
+
+.titanic-hero img {
+  display: block;
+  width: 100%;
+  height: min(52vh, 460px);
+  object-fit: cover;
+}
+
+.titanic-hero-text {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 48px 28px 24px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 80%));
+  color: #fff;
+}
+
+.titanic-hero-text h1 {
+  margin: 0;
+  font-size: 40px;
+}
+
+.titanic-hero-text p {
+  margin: 8px 0 0;
+  font-size: 17px;
+}
+
+.titanic-notice {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px dashed #8d9794;
+  border-radius: 8px;
+  color: #5b6763;
+  font-size: 14px;
+}
+
+.titanic-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.titanic-stat {
+  padding: 18px;
+  border: 2px solid #111;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.titanic-stat h2 {
+  margin: 0;
+  color: #5b6763;
+  font-size: 15px;
+}
+
+.titanic-stat p {
+  margin: 8px 0 0;
   font-size: 32px;
+  font-weight: 700;
+}
+
+.titanic-section h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.titanic-section p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.titanic-table-scroll {
+  overflow-x: auto;
+}
+
+.titanic-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+.titanic-table th,
+.titanic-table td {
+  padding: 10px 12px;
+  border: 1px solid #333;
+  text-align: left;
+}
+
+.titanic-table th {
+  background: #f3f4f6;
 }
 
 .home-tabs {
