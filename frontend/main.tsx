@@ -4,9 +4,10 @@ import AdminDashboard from "./AdminDashboard";
 import Login01 from "./Login01";
 import Navigation from "./Navigation";
 import Remote from "./Remote";
+import Saju from "./Saju";
 import Titanic from "./Titanic";
 
-type Page = "home" | "titanic" | "login" | "admin";
+type Page = "home" | "titanic" | "saju" | "login" | "admin";
 
 const HOME_TABS = ["One", "Two", "Three", "Four"];
 const QUIZ_QUESTION = "Q: 타이타닉에 승객은 총 몇 명인가?";
@@ -78,6 +79,7 @@ function readStoredDarkMode() {
 const PAGE_PATHS: Record<Page, string> = {
   home: "/",
   titanic: "/titanic",
+  saju: "/saju",
   login: "/login",
   admin: "/admin",
 };
@@ -88,9 +90,11 @@ function readPageFromLocation(): Page {
   const page: Page =
     path === PAGE_PATHS.titanic
       ? "titanic"
-      : path === PAGE_PATHS.login
-        ? "login"
-        : "home";
+      : path === PAGE_PATHS.saju
+        ? "saju"
+        : path === PAGE_PATHS.login
+          ? "login"
+          : "home";
   if (path !== PAGE_PATHS[page]) {
     window.history.replaceState(null, "", PAGE_PATHS[page]);
   }
@@ -141,8 +145,10 @@ function App() {
         loggedIn={page === "admin"}
         onToggleDarkMode={() => setDarkMode((current) => !current)}
         titanicActive={page === "titanic"}
+        sajuActive={page === "saju"}
         onHome={() => setPage("home")}
         onTitanic={() => setPage("titanic")}
+        onSaju={() => setPage("saju")}
         onLogin={() => setPage("login")}
         onLogout={() => setPage("home")}
       />
@@ -150,6 +156,8 @@ function App() {
         <AdminDashboard onLogout={() => setPage("home")} />
       ) : page === "titanic" ? (
         <Titanic />
+      ) : page === "saju" ? (
+        <Saju />
       ) : (
         <HomePage />
       )}

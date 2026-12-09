@@ -3,8 +3,10 @@ type NavigationProps = {
   loggedIn: boolean;
   onToggleDarkMode: () => void;
   titanicActive: boolean;
+  sajuActive: boolean;
   onHome: () => void;
   onTitanic: () => void;
+  onSaju: () => void;
   onLogin: () => void;
   onLogout: () => void;
 };
@@ -14,8 +16,10 @@ export default function Navigation({
   loggedIn,
   onToggleDarkMode,
   titanicActive,
+  sajuActive,
   onHome,
   onTitanic,
+  onSaju,
   onLogin,
   onLogout,
 }: NavigationProps) {
@@ -48,11 +52,12 @@ export default function Navigation({
           >
             <img className="home-shortcut-image" src="/titanic.png" alt="" />
           </button>
-          {/* 사주 페이지는 아직 없어 누르면 아무 곳으로도 이동하지 않는다. 와이어프레임이 들어오면 연결한다. */}
           <button
-            aria-label="사주 (준비 중)"
+            aria-current={sajuActive ? "page" : undefined}
+            aria-label="사주"
             className="home-shortcut"
-            title="사주 (준비 중)"
+            onClick={onSaju}
+            title="사주"
             type="button"
           >
             <img className="home-shortcut-image" src="/saju.svg" alt="" />
