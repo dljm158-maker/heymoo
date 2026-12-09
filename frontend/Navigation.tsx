@@ -32,7 +32,7 @@ export default function Navigation({
           >
             <img className="home-logo" src="/logo.png" alt="" />
           </button>
-          <span className="home-name">MeetMooai</span>
+          <span className="home-name">MeetMooAI</span>
         </div>
         <button
           aria-current={titanicActive ? "page" : undefined}
