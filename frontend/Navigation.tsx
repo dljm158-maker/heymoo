@@ -35,7 +35,7 @@ export default function Navigation({
         >
           <img className="home-logo" src="/logo-mark.png" alt="" />
         </button>
-        <span className="home-name">MeetMooAI</span>
+        <span className="home-name">Hey, MUMU</span>
       </div>
 
       {/* 가운데 열: 위에는 바로가기 아이콘(왼쪽부터 차례로 추가), 아래에는 검색창 */}
