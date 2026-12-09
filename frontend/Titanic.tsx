@@ -139,7 +139,7 @@ export default function Titanic() {
     <main className="home-page titanic-page">
       <img
         className="titanic-hero"
-        src="/titanic-hero.jpg"
+        src="/titanic-hero.png"
         alt="밤바다에서 침몰하는 타이타닉호 그림"
       />
 
