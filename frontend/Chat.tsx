@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { API_BASE_URL } from "./api";
 
 type Message = { role: string; text: string };
 
@@ -31,7 +32,7 @@ export default function Chat({ onLogout }: ChatProps) {
     setSending(true);
 
     try {
-      const response = await fetch("http://127.0.0.1:8080/chat", {
+      const response = await fetch(`${API_BASE_URL}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: text }),

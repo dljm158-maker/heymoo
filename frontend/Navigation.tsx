@@ -21,37 +21,55 @@ export default function Navigation({
 }: NavigationProps) {
   return (
     <header className="home-header">
-      <div className="home-brand">
-        <div className="home-identity">
-          <button
-            aria-label="메인 페이지로 이동"
-            className="home-logo-button"
-            onClick={onHome}
-            title="홈"
-            type="button"
-          >
-            <img className="home-logo" src="/logo.png" alt="" />
-          </button>
-          <span className="home-name">MeetMooAI</span>
-        </div>
+      <div className="home-identity">
         <button
-          aria-current={titanicActive ? "page" : undefined}
-          className="home-titanic"
-          onClick={onTitanic}
+          aria-label="메인 페이지로 이동"
+          className="home-logo-button"
+          onClick={onHome}
+          title="홈"
           type="button"
         >
-          <img className="home-brand-image" src="/titanic.png" alt="" />
-          <span className="home-brand-text">titanic</span>
+          <img className="home-logo" src="/logo-mark.png" alt="" />
         </button>
+        <span className="home-name">MeetMooAI</span>
       </div>
 
-      <label className="home-search">
-        <span className="visually-hidden">검색</span>
-        <input type="search" placeholder="Search..." />
-      </label>
+      {/* 가운데 열: 위에는 바로가기 아이콘(왼쪽부터 차례로 추가), 아래에는 검색창 */}
+      <div className="home-center">
+        {/* 새 아이콘은 home-shortcut 버튼을 타이타닉 다음에 같은 모양으로 추가한다. */}
+        <nav className="home-shortcuts" aria-label="바로가기">
+          <button
+            aria-current={titanicActive ? "page" : undefined}
+            aria-label="타이타닉"
+            className="home-shortcut"
+            onClick={onTitanic}
+            title="타이타닉"
+            type="button"
+          >
+            <img className="home-shortcut-image" src="/titanic.png" alt="" />
+          </button>
+          {/* 사주 페이지는 아직 없어 누르면 아무 곳으로도 이동하지 않는다. 와이어프레임이 들어오면 연결한다. */}
+          <button
+            aria-label="사주 (준비 중)"
+            className="home-shortcut"
+            title="사주 (준비 중)"
+            type="button"
+          >
+            <img className="home-shortcut-image" src="/saju.svg" alt="" />
+          </button>
+        </nav>
+
+        <label className="home-search">
+          <span className="visually-hidden">검색</span>
+          <svg className="home-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" />
+          </svg>
+          <input type="search" placeholder="Search..." />
+        </label>
+      </div>
 
       <div className="home-account">
-        <span className="home-avatar" aria-hidden="true" />
         <button
           className="home-login"
           onClick={loggedIn ? onLogout : onLogin}

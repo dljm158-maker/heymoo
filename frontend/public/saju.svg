@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-72 -72 144 144">
+  <!-- 사주 아이콘: 타이타닉 아이콘처럼 검은색 단색 그림 (다크 모드에서는 CSS가 반전) -->
+  <circle r="50" fill="#fff" stroke="#000" stroke-width="3" />
+  <path d="M0,-50 A50,50 0 0,0 0,50 A25,25 0 0,0 0,0 A25,25 0 0,1 0,-50 Z" fill="#000" />
+  <circle cy="-25" r="7.5" fill="#000" />
+  <circle cy="25" r="7.5" fill="#fff" />
+</svg>

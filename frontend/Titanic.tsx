@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import { API_BASE_URL } from "./api";
 
 // ── 백엔드 POST로 전송하는 단계별 통계 ──
 const STEP_STATS = [
@@ -40,7 +41,7 @@ const SUMMARY_KEYS = [
 ] as const;
 type TitanicSummary = Record<(typeof SUMMARY_KEYS)[number], number>;
 
-const TITANIC_API_URL = "http://127.0.0.1:8080/titanic";
+const TITANIC_API_URL = `${API_BASE_URL}/titanic`;
 
 const DEFAULT_PASSENGER: Passenger = { sex: "female", age: 25, pclass: 1 };
 const MAX_AGE = 120;
@@ -67,7 +68,7 @@ export default function Titanic() {
   const [prediction, setPrediction] = useState<Prediction>(() =>
     predictSurvival(DEFAULT_PASSENGER),
   );
-  const [stepValues, setStepValues] = useState<number[] | null>(null);
+  const [stepValues, setStepValues] = useState<string[] | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [loadError, setLoadError] = useState("");
   const [sendError, setSendError] = useState("");
@@ -83,7 +84,12 @@ export default function Titanic() {
           );
           return;
         }
-        setStepValues(SUMMARY_KEYS.map((key) => body[key]));
+        // 생존율만 퍼센트 단위(%)를 붙여 표시한다.
+        setStepValues(
+          SUMMARY_KEYS.map((key) =>
+            key === "survival_rate" ? `${body[key]}%` : String(body[key]),
+          ),
+        );
         setLoadError("");
       })
       .catch((error: unknown) => {
@@ -157,7 +163,11 @@ export default function Titanic() {
               <div className="titanic-box">
                 <p className="titanic-muted">{stat.label}</p>
                 <p className="titanic-step-value">
-                  {stepValues ? stepValues[index] : "불러오는 중..."}
+                  {stepValues
+                    ? stepValues[index]
+                    : loadError
+                      ? "-"
+                      : "불러오는 중..."}
                 </p>
               </div>
             </section>

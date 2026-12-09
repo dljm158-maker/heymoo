@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { API_BASE_URL } from "./api";
 
 type Login01Props = {
   onBack: () => void;
@@ -42,7 +43,7 @@ export default function Login01({ onBack, onLoginSuccess }: Login01Props) {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch("http://127.0.0.1:8080/auth/login", {
+      const response = await fetch(`${API_BASE_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),

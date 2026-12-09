@@ -8,19 +8,15 @@ router = APIRouter()
 
 @router.get("/titanic")
 async def get_titanic() -> TitanicSummary:
-    # 서비스가 train.csv에서 읽어 온 승객 목록을 받아 온다.
+    # 서비스가 train.csv·test.csv에서 계산한 4개 통계 딕셔너리를 받아 온다.
     try:
-        train_data = TitanicService().extract_train_data()
+        summary = TitanicService().extract_train_data()
     except OSError:
         raise HTTPException(
-            status_code=500, detail="학습 데이터(train.csv)를 읽지 못했습니다."
+            status_code=500,
+            detail="타이타닉 데이터(train.csv, test.csv)를 읽지 못했습니다.",
         )
-    return TitanicSummary(
-        training_count=len(train_data),
-        test_count=0,
-        survivor_count=0,
-        survival_rate=0,
-    )
+    return TitanicSummary(**summary)
 
 
 # 프런트엔드가 보낸 단계별 통계(STEP_STATS)를 페이로드로 받는다.

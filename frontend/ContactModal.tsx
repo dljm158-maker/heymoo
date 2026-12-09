@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
+import { API_BASE_URL } from "./api";
 
 const CONTACT_EMAIL = "dljm158@gmail.com";
 const MAX_FILES = 3;
@@ -112,7 +113,7 @@ export default function ContactModal({ onClose }: { onClose: () => void }) {
           content_base64: await readAsBase64(file),
         })),
       );
-      const response = await fetch("http://127.0.0.1:8080/contact", {
+      const response = await fetch(`${API_BASE_URL}/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reply_to: replyTo, message, attachments }),

@@ -630,7 +630,7 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  padding: 0 max(24px, calc((100vw - 84px - 1480px) / 2)) 20px;
+  padding: 0 max(24px, calc((100vw - 84px - 1780px) / 2)) 20px;
   color: #242424;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -642,62 +642,78 @@
   display: grid;
   min-height: 108px;
   box-sizing: border-box;
-  padding: 0 max(24px, calc((100vw - 84px - 1480px) / 2));
+  padding: 16px max(24px, calc((100vw - 84px - 1780px) / 2)) 24px;
   background: #fff;
   color: #242424;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  grid-template-columns: minmax(max-content, 1fr) minmax(260px, 1.6fr) minmax(180px, 1fr);
-  align-items: center;
-  gap: 24px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 40px;
+  row-gap: 16px;
 }
 
-.home-brand {
+/* 로고와 계정 영역 사이의 가운데 열. 아이콘 줄과 검색창이 같은 왼쪽 선에서 시작한다. */
+.home-center {
   display: flex;
   min-width: 0;
-  align-items: center;
-  gap: 12px;
+  max-width: 960px;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 65px; /* 아이콘 원의 위쪽 끝을 MeetMooAI 글자 위쪽 끝에 맞춘 값 (아이콘 크기를 바꾸면 함께 조정) */
 }
 
+/* 원형 테두리·검은 배경 없이 로고 그림만 표시한다. */
 .home-logo {
-  width: 52px;
-  height: 52px;
+  display: block;
+  width: 66px;
+  height: auto;
+  flex: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+/* 바로가기 아이콘 — 로고(52px)와 구별되도록 더 작은 원형으로 통일한다. */
+/* 아이콘 크기와 간격은 아래 두 값으로 조정한다. */
+.home-shortcuts {
+  --shortcut-size: 52px;
+  --shortcut-gap: 36px;
+  display: flex;
+  min-width: 0;
+  min-height: 60px;
+  flex-wrap: wrap;
+  align-items: center; /* 아이콘 크기가 달라도 세로 중심축을 맞춘다 */
+  gap: var(--shortcut-gap);
+}
+
+.home-shortcut {
+  display: grid;
+  width: var(--shortcut-size);
+  height: var(--shortcut-size);
   flex: none;
   box-sizing: border-box;
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
   border: 2px solid #111;
   border-radius: 50%;
-  background: #000;
-  object-fit: cover;
-}
-
-.home-titanic {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 10px;
-  margin-left: 12px;
-  padding: 2px 14px 2px 6px;
-  border: 2px solid #111;
-  border-radius: 10px;
   background: #fff;
-  color: inherit;
   cursor: pointer;
-  font: inherit;
 }
 
-.home-titanic:hover,
-.home-titanic[aria-current="page"] {
+.home-shortcut:hover,
+.home-shortcut[aria-current="page"] {
   background: #ececec;
 }
 
-.home-brand-image {
-  height: 44px;
-  flex: none;
-  mix-blend-mode: multiply;
+.home-shortcut:focus-visible {
+  outline: 3px solid #0b5cab;
+  outline-offset: 2px;
 }
 
-.home-brand-text {
-  font-size: 22px;
-  font-weight: 650;
+.home-shortcut-image {
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .home-identity {
@@ -705,20 +721,22 @@
   flex: none;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+  margin-left: -12px;
 }
 
 .home-logo-button {
   display: block;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 8px;
   background: none;
   cursor: pointer;
 }
 
 .home-logo-button:hover .home-logo {
-  box-shadow: 0 0 0 3px rgba(11, 92, 171, 0.35);
+  filter: brightness(1.08) drop-shadow(0 2px 4px rgb(0 0 0 / 20%));
+  transform: scale(1.05);
 }
 
 .home-logo-button:focus-visible {
@@ -730,38 +748,54 @@
 .home-name {
   color: #1b1b3a;
   font-family: Recoleta, "Cooper Black", Georgia, "Times New Roman", serif;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.01em;
 }
 
+.home-search {
+  position: relative;
+  display: block;
+  width: 100%;
+  color: #15161f;
+}
+
+/* 검색창 왼쪽의 돋보기 */
+.home-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 22px;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  pointer-events: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2.2;
+  transform: translateY(-50%);
+}
+
+/* 좌우 끝이 둥근 알약 모양, 흰 배경에 검은 글자 */
 .home-search input {
   width: 100%;
   height: 56px;
-  padding: 0 14px;
+  box-sizing: border-box;
+  padding: 0 24px 0 54px;
   border: 1px solid #333;
-  border-radius: 2px;
+  border-radius: 999px;
   background: #fff;
-  color: inherit;
+  color: #15161f;
   font: inherit;
   font-size: 16px;
 }
 
 .home-account {
   display: flex;
+  min-height: 60px; /* 아이콘 줄과 같은 높이에서 세로 가운데 정렬 */
   align-items: center;
   justify-content: flex-end;
   gap: 22px;
-}
-
-.home-avatar {
-  width: 52px;
-  height: 52px;
-  flex: none;
-  box-sizing: border-box;
-  border: 2px solid #111;
-  border-radius: 50%;
 }
 
 .home-login {
@@ -784,7 +818,7 @@
 
 .home-content {
   width: 100%;
-  max-width: 1480px;
+  max-width: 1780px;
   flex: 1;
   align-self: center;
 }
@@ -1546,26 +1580,24 @@ body {
   color: #e6e7ee;
 }
 
-:root[data-theme="dark"] .home-logo,
-:root[data-theme="dark"] .home-avatar,
 :root[data-theme="dark"] .home-feature,
 :root[data-theme="dark"] .home-group {
   border-color: #c9ccda;
 }
 
-:root[data-theme="dark"] .home-titanic,
+:root[data-theme="dark"] .home-shortcut,
 :root[data-theme="dark"] .home-quiz-button {
   border-color: #c9ccda;
   background: #1e2030;
 }
 
-:root[data-theme="dark"] .home-titanic:hover,
-:root[data-theme="dark"] .home-titanic[aria-current="page"],
+:root[data-theme="dark"] .home-shortcut:hover,
+:root[data-theme="dark"] .home-shortcut[aria-current="page"],
 :root[data-theme="dark"] .home-quiz-button:hover {
   background: #353850;
 }
 
-:root[data-theme="dark"] .home-brand-image {
+:root[data-theme="dark"] .home-shortcut-image {
   filter: invert(1);
   mix-blend-mode: screen;
 }
@@ -1574,7 +1606,17 @@ body {
   color: #e6e7ee;
 }
 
-:root[data-theme="dark"] .home-search input,
+/* 다크 모드에서도 Log-in 버튼처럼 밝은 배경에 검은 글자 */
+:root[data-theme="dark"] .home-search input {
+  border-color: #e6e7ee;
+  background: #e6e7ee;
+  color: #15161f;
+}
+
+:root[data-theme="dark"] .home-search input::placeholder {
+  color: #5d6175;
+}
+
 :root[data-theme="dark"] .admin-search input {
   border-color: #6a6e86;
   background: #1e2030;
@@ -1692,44 +1734,48 @@ body {
 
   .home-header {
     min-height: 100px;
-    padding: 8px 16px;
+    padding: 8px 16px 16px;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 12px;
   }
 
-  .home-name {
-    font-size: 13px;
+  .home-center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 0;
   }
 
-  .home-brand {
-    gap: 6px;
+  .home-name {
+    font-size: 15px;
+  }
+
+  .home-identity {
+    margin-left: -6px;
   }
 
   .home-logo {
-    width: 36px;
-    height: 36px;
+    width: 46px;
   }
 
-  .home-titanic {
-    gap: 4px;
-    margin-left: 4px;
-    padding: 0 8px 0 2px;
-  }
-
-  .home-brand-image {
-    height: 30px;
-  }
-
-  .home-brand-text {
-    font-size: 16px;
+  .home-shortcuts {
+    --shortcut-size: 40px;
+    --shortcut-gap: 14px;
+    min-height: 0;
   }
 
   .home-search input {
     height: 44px;
+    padding-left: 46px;
+  }
+
+  .home-search-icon {
+    left: 18px;
+    width: 18px;
+    height: 18px;
   }
 
   .home-account {
-    grid-column: 2;
+    min-height: 0;
     justify-content: flex-end;
     gap: 12px;
   }

@@ -11,14 +11,14 @@ STEP_STATS = [
 ]
 
 
-def test_gets_summary_with_train_data_count():
+def test_gets_summary_from_csv_data():
     response = client.get("/titanic")
     assert response.status_code == 200
     assert response.json() == {
         "training_count": 891,
-        "test_count": 0,
-        "survivor_count": 0,
-        "survival_rate": 0,
+        "test_count": 418,
+        "survivor_count": 342,
+        "survival_rate": 38.4,
     }
 
 
@@ -29,7 +29,9 @@ def test_reports_error_when_train_data_is_unreadable(monkeypatch):
     monkeypatch.setattr(TitanicService, "extract_train_data", raise_os_error)
     response = client.get("/titanic")
     assert response.status_code == 500
-    assert response.json() == {"detail": "학습 데이터(train.csv)를 읽지 못했습니다."}
+    assert response.json() == {
+        "detail": "타이타닉 데이터(train.csv, test.csv)를 읽지 못했습니다."
+    }
 
 
 def test_receives_step_stats_payload():
