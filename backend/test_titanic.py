@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 
 from main import app
+from titanic.service.titanic_service import TitanicService
 
 client = TestClient(app)
 
@@ -10,15 +11,25 @@ STEP_STATS = [
 ]
 
 
-def test_gets_summary_with_zero_values():
+def test_gets_summary_with_train_data_count():
     response = client.get("/titanic")
     assert response.status_code == 200
     assert response.json() == {
-        "training_count": 0,
+        "training_count": 891,
         "test_count": 0,
         "survivor_count": 0,
         "survival_rate": 0,
     }
+
+
+def test_reports_error_when_train_data_is_unreadable(monkeypatch):
+    def raise_os_error(self):
+        raise FileNotFoundError("train.csv")
+
+    monkeypatch.setattr(TitanicService, "extract_train_data", raise_os_error)
+    response = client.get("/titanic")
+    assert response.status_code == 500
+    assert response.json() == {"detail": "학습 데이터(train.csv)를 읽지 못했습니다."}
 
 
 def test_receives_step_stats_payload():

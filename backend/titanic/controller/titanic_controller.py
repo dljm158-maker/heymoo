@@ -1,14 +1,22 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 
 from titanic.model.titanic_model import StepStatsPayload, TitanicSummary
+from titanic.service.titanic_service import TitanicService
 
 router = APIRouter()
 
 
 @router.get("/titanic")
 async def get_titanic() -> TitanicSummary:
+    # 서비스가 train.csv에서 읽어 온 승객 목록을 받아 온다.
+    try:
+        train_data = TitanicService().extract_train_data()
+    except OSError:
+        raise HTTPException(
+            status_code=500, detail="학습 데이터(train.csv)를 읽지 못했습니다."
+        )
     return TitanicSummary(
-        training_count=0,
+        training_count=len(train_data),
         test_count=0,
         survivor_count=0,
         survival_rate=0,

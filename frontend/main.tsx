@@ -75,9 +75,45 @@ function readStoredDarkMode() {
   }
 }
 
+const PAGE_PATHS: Record<Page, string> = {
+  home: "/",
+  titanic: "/titanic",
+  login: "/login",
+  admin: "/admin",
+};
+
+// 주소만으로 열 수 있는 화면. admin은 로그인 성공 후에만 보여야 하므로 제외한다.
+function readPageFromLocation(): Page {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const page: Page =
+    path === PAGE_PATHS.titanic
+      ? "titanic"
+      : path === PAGE_PATHS.login
+        ? "login"
+        : "home";
+  if (path !== PAGE_PATHS[page]) {
+    window.history.replaceState(null, "", PAGE_PATHS[page]);
+  }
+  return page;
+}
+
 function App() {
-  const [page, setPage] = useState<Page>("home");
+  const [page, setPageState] = useState<Page>(readPageFromLocation);
   const [darkMode, setDarkMode] = useState(readStoredDarkMode);
+
+  const setPage = (next: Page) => {
+    if (window.location.pathname !== PAGE_PATHS[next]) {
+      window.history.pushState(null, "", PAGE_PATHS[next]);
+    }
+    setPageState(next);
+  };
+
+  useEffect(() => {
+    // 브라우저 뒤로/앞으로 가기에 맞춰 화면을 바꾼다.
+    const handlePopState = () => setPageState(readPageFromLocation());
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
   useEffect(() => {
     const theme = darkMode ? "dark" : "light";

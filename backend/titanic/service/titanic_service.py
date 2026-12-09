@@ -19,3 +19,4 @@ class TitanicService():
 
 if __name__ == "__main__":
     data = TitanicService().extract_train_data()
+    
