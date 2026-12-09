@@ -60,6 +60,7 @@ const DEV_TOOLS: MenuLink[] = [
     icon: "/dev/cloudflare.svg",
   },
   { name: "Vercel", href: "https://vercel.com/", icon: "/dev/vercel.svg" },
+  { name: "Next.js", href: "https://nextjs.org/", icon: "/dev/nextjs.svg" },
   { name: "Neon", href: "https://neon.com/", icon: "/dev/neon.png" },
   { name: "Docker", href: "https://www.docker.com/", icon: "/dev/docker.svg" },
   {
@@ -94,7 +95,7 @@ const MENUS: Record<MenuKey, { title: string; links: MenuLink[] }> = {
   dev: { title: "개발 도구", links: DEV_TOOLS },
   learn: { title: "학습", links: LEARN_TOOLS },
 };
-const MENU_HEIGHT = 380;
+const MENU_HEIGHT = 420;
 
 const LEARN_ITEM: RemoteItem = {
   label: "학습",
