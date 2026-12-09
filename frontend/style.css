@@ -830,8 +830,8 @@
 
 .titanic-hero {
   display: block;
-  width: min(100%, 760px);
-  height: min(40vh, 340px);
+  width: min(100%, 800px);
+  height: min(42vh, 360px);
   align-self: center;
   border-radius: 20px;
   object-fit: cover;
