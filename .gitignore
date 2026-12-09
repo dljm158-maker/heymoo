@@ -38,6 +38,8 @@ node_modules/
 dist/
 build/
 .next/
+# Next.js가 dev/build 때마다 다시 생성하는 타입 참조 파일
+next-env.d.ts
 out/
 .vercel/
 coverage/
