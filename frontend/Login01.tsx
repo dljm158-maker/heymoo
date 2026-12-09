@@ -92,9 +92,7 @@ export default function Login01({ onBack, onLoginSuccess }: Login01Props) {
       </button>
       <section className="login-panel" aria-labelledby="login-title">
         <a className="login-brand" href="/" aria-label="meetmooai 홈">
-          <span className="login-brand-mark" aria-hidden="true">
-            M
-          </span>
+          <img className="login-brand-mark" src="/logo-mark.png" alt="" />
           <span>meetmooai</span>
         </a>
 

@@ -50,16 +50,12 @@
   text-decoration: none;
 }
 
+/* 헤더와 같은 로고 그림(배경 없음)을 기존 30px 크기 그대로 표시한다. */
 .login-brand-mark {
-  display: grid;
+  display: block;
   width: 30px;
   height: 30px;
-  place-items: center;
-  border-radius: 9px;
-  background: #171717;
-  color: white;
-  font-size: 16px;
-  font-weight: 700;
+  object-fit: contain;
 }
 
 .login-card {
@@ -1421,11 +1417,6 @@ body {
 :root[data-theme="dark"] .login-secondary:hover,
 :root[data-theme="dark"] .chat-logout:hover {
   background: #2a2d40;
-}
-
-:root[data-theme="dark"] .login-brand-mark {
-  background: #e6e7ee;
-  color: #15161f;
 }
 
 :root[data-theme="dark"] .login-card {
