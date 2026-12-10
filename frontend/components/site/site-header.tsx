@@ -46,7 +46,7 @@ export function SiteHeader() {
             className="block h-auto w-[66px] flex-none transition-[transform,filter] duration-150 group-hover:scale-105 group-hover:drop-shadow-[0_2px_4px_rgb(0_0_0/20%)] group-hover:brightness-[1.08] max-[480px]:w-[46px]"
             height={352}
             priority
-            src="/logo-mark.png"
+            src="/logo/logo-mark.png"
             width={387}
           />
         </Link>

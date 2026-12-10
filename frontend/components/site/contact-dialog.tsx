@@ -210,7 +210,7 @@ function ContactForm() {
           alt=""
           className="size-12 flex-none rounded-full bg-black object-cover"
           height={48}
-          src="/logo.png"
+          src="/logo/favicon.png"
           width={48}
         />
         <div>

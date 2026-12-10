@@ -114,7 +114,7 @@ export function LoginForm() {
             alt=""
             className="block size-[30px] object-contain"
             height={352}
-            src="/logo-mark.png"
+            src="/logo/logo-mark.png"
             width={387}
           />
           <span>meetmooai</span>
