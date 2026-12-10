@@ -53,11 +53,18 @@ app = FastAPI()
 # 프론트엔드 연결 설정
 app.add_middleware(
     CORSMiddleware,
+    # 배포된 프런트 도메인(예: https://xxx.vercel.app)은 CORS_ALLOW_ORIGINS 환경변수에
+    # 쉼표로 구분해 추가한다.
     allow_origins=[
         "http://127.0.0.1:5173",
         "http://localhost:5173",
         "https://www.meetmooai.com",
         "https://meetmooai.com",
+        *[
+            origin.strip().rstrip("/")
+            for origin in os.getenv("CORS_ALLOW_ORIGINS", "").split(",")
+            if origin.strip()
+        ],
     ],
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
