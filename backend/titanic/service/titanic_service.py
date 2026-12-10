@@ -7,7 +7,7 @@ TEST_CSV_PATH = DATA_DIR / "test.csv"
 
 
 class TitanicService():
-
+    
     def __init__(self):
         pass
 
