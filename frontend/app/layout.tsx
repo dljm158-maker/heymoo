@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "meetmooai",
-  icons: { icon: "/logo/favicon-mark.png" },
+  icons: { icon: "/logo/favicon-inverted.png" },
 };
 
 // 저장된 테마를 첫 화면을 그리기 전에 적용해, 다크 모드 사용자에게 밝은 화면이 잠깐 보이지 않게 한다.
