@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import Image from "next/image";
-import { API_BASE_URL } from "@/lib/api";
+import Link from "next/link";
+import { apiUrl } from "@/lib/api";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -52,7 +53,13 @@ const SUMMARY_KEYS = [
 ] as const;
 type TitanicSummary = Record<(typeof SUMMARY_KEYS)[number], number>;
 
-const TITANIC_API_URL = `${API_BASE_URL}/titanic`;
+const TITANIC_API_URL = apiUrl("/titanic");
+// STEP_STATS 칸 순서대로 누르면 이동할 페이지. 없는 칸은 누를 수 없다.
+const STEP_PAGE_PATHS: readonly (string | undefined)[] = [
+  "/titanic/train",
+  "/titanic/test",
+  "/titanic/survivors",
+];
 
 const DEFAULT_PASSENGER: Passenger = { sex: "female", age: 25, pclass: 1 };
 const MAX_AGE = 120;
@@ -213,17 +220,33 @@ export function TitanicView() {
         </header>
 
         <div className="mb-5 grid grid-cols-4 gap-4 max-[760px]:grid-cols-2">
-          {STEP_STATS.map((stat, index) => (
-            <section key={stat.step}>
-              <h2 className="mb-2.5 text-[13px] font-bold">{stat.step}</h2>
-              <div className={boxClass}>
+          {STEP_STATS.map((stat, index) => {
+            const content = (
+              <>
                 <p className={mutedClass}>{stat.label}</p>
                 <p className="mt-1.5 text-[26px] font-[750]">
                   {stepValues ? stepValues[index] : loadError ? "-" : "불러오는 중..."}
                 </p>
-              </div>
-            </section>
-          ))}
+              </>
+            );
+            const pagePath = STEP_PAGE_PATHS[index];
+            return (
+              <section key={stat.step}>
+                <h2 className="mb-2.5 text-[13px] font-bold">{stat.step}</h2>
+                {/* 학습·테스트 데이터 칸을 누르면 각 목록 페이지로 이동한다. 마우스를 올리면 헤더 로고와 같은 효과를 준다. */}
+                {pagePath ? (
+                  <Link
+                    className={`${boxClass} block transition-[transform,filter] duration-150 hover:scale-105 hover:brightness-[1.08] hover:drop-shadow-[0_2px_4px_rgb(0_0_0/20%)]`}
+                    href={pagePath}
+                  >
+                    {content}
+                  </Link>
+                ) : (
+                  <div className={boxClass}>{content}</div>
+                )}
+              </section>
+            );
+          })}
         </div>
         {sendError && (
           <p className={errorClass} role="alert">

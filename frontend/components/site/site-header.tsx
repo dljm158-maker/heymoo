@@ -55,8 +55,9 @@ export function SiteHeader() {
         </span>
       </div>
 
-      {/* 가운데 열: 위에는 바로가기 아이콘, 아래에는 검색창. 아이콘 원의 위쪽 끝을 글자 위쪽 끝에 맞춘다. */}
-      <div className="mt-[65px] flex min-w-0 flex-col gap-[18px] max-[480px]:col-span-full max-[480px]:row-start-2 max-[480px]:mt-0">
+      {/* 가운데 열: 위에는 바로가기 아이콘, 아래에는 검색창.
+          아이콘 줄(높이 60px)의 가운데를 왼쪽 로고 덩어리(그림 약 60px + 간격 6px + 글자 20px = 86px)의 가운데(43px)에 맞추려고 13px 내린다. */}
+      <div className="mt-[13px] flex min-w-0 flex-col gap-[18px] max-[480px]:col-span-full max-[480px]:row-start-2 max-[480px]:mt-0">
         {/* 첫 아이콘의 가운데를 검색창의 돋보기와 "Search" 글자 사이(48px)에 맞춘다. */}
         <nav
           aria-label="바로가기"
@@ -88,22 +89,25 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <label className="relative block w-full text-[#15161f]">
-          <span className="sr-only">검색</span>
-          <svg
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-[22px] size-5 -translate-y-1/2 fill-none stroke-current stroke-[2.2] [stroke-linecap:round] max-[480px]:left-[18px] max-[480px]:size-[18px]"
-            viewBox="0 0 24 24"
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-4-4" />
-          </svg>
-          <Input
-            className="h-14 rounded-full border-[#333] bg-white pr-6 pl-[54px] text-[16px] text-[#15161f] placeholder:text-[#757575] md:text-[16px] dark:border-[#e6e7ee] dark:bg-[#e6e7ee] dark:placeholder:text-[#5d6175] max-[480px]:h-11 max-[480px]:pl-[46px]"
-            placeholder="Search..."
-            type="search"
-          />
-        </label>
+        {/* 검색창은 메인 화면(/)에서만 보인다. */}
+        {pathname === "/" && (
+          <label className="relative block w-full text-[#15161f]">
+            <span className="sr-only">검색</span>
+            <svg
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-[22px] size-5 -translate-y-1/2 fill-none stroke-current stroke-[2.2] [stroke-linecap:round] max-[480px]:left-[18px] max-[480px]:size-[18px]"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+            <Input
+              className="h-14 rounded-full border-[#333] bg-white pr-6 pl-[54px] text-[16px] text-[#15161f] placeholder:text-[#757575] md:text-[16px] dark:border-[#e6e7ee] dark:bg-[#e6e7ee] dark:placeholder:text-[#5d6175] max-[480px]:h-11 max-[480px]:pl-[46px]"
+              placeholder="Search..."
+              type="search"
+            />
+          </label>
+        )}
       </div>
 
       <div className="flex min-h-[60px] items-center justify-end gap-[22px] justify-self-end max-[480px]:min-h-0 max-[480px]:gap-3">

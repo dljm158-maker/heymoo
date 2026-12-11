@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { ChangeEvent, FormEvent, ReactElement, ReactNode } from "react";
 import Image from "next/image";
 import { CopyIcon, XIcon } from "lucide-react";
-import { API_BASE_URL, hasErrorDetail } from "@/lib/api";
+import { apiUrl, hasErrorDetail } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -143,7 +143,7 @@ function ContactForm() {
           content_base64: await readAsBase64(file),
         })),
       );
-      const response = await fetch(`${API_BASE_URL}/contact`, {
+      const response = await fetch(apiUrl("/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reply_to: replyTo, message, attachments }),
